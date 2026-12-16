@@ -2,6 +2,10 @@
 
 All notable changes are listed newest first. Versions match `manifest.json`.
 
+## v1.58.0 — Analyze closed LinkedIn jobs
+- The **⚡ Analyze** button now appears on LinkedIn jobs that show **Not currently accepting applications** (or **No longer accepting applications**). Those jobs have no Apply button, which the button used to sit next to, so it was missing. It now sits on its own line under that notice, or under the job title.
+- If the page shows Analyze before LinkedIn finishes drawing its Apply/Save buttons, the button moves into that row once they appear.
+
 ## v1.57.0 — 28 more job boards
 - **Job boards** now has 40 boards in four groups: **Popular** (the existing ones), **More boards (global & Canada)**: SimplyHired, Welcome to the Jungle, Workopolis, CareerBuilder, Jobboom, Eluta.ca, HiringCafe, Careerjet, Built In, The Muse, Landing.Jobs; **Remote (USD)**: We Work Remotely, Remotive, Working Nomads, JustRemote, Jobspresso, Himalayas, SkipTheDrive, Pangian, Crossover, Remote4Me, FlexProfessionals, RemoteOK, Remote.co; **Freelance**: Upwork, Toptal, Gun.io, We Are Rosie, Hubstaff Talent.
 - Boards with a search URL open pre-filled with your keywords (and location where the site supports it); the rest open on their jobs page.
