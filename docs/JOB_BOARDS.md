@@ -17,8 +17,8 @@ The popup's **Job boards** section has one search bar that drives every portal.
    - **Freelance:** Upwork, Toptal, Gun.io, We Are Rosie, Hubstaff Talent.
 
 Some boards have no search URL the extension can fill in, so they open on their jobs page and you
-search there. On every board the **Analyze this page** button and form autofill work, the same as
-on the original boards.
+search there. On every board the per-job **Analyze** buttons, the popup's **Analyze** and form autofill work,
+the same as on the original boards.
 
 Real embedding of job portals isn\'t possible (they block being shown in a frame), so each opens in
 its own tab, already searched. Your keywords/location are remembered.

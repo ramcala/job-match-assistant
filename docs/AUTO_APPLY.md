@@ -1,8 +1,8 @@
 # Board apply helpers & form autofill
 
 On supported job boards, the extension adds:
-- **Load all jobs** (floating box): auto-scrolls to load every listing, then adds buttons to each.
-- **Analyze** and **Apply** buttons on each job card.
+- **Analyze**, **Apply** and **Analyze & Apply** buttons on each job card it detects.
+- To analyze a whole job page, open the extension popup and click **Analyze**.
 
 On an application form (job boards and common ATS — Greenhouse, Lever, Workday, SmartRecruiters,
 Ashby, Workable, iCIMS, Breezy, Jobvite), a floating **⚡ Fill application form** button appears. It:

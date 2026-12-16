@@ -2,6 +2,10 @@
 
 All notable changes are listed newest first. Versions match `manifest.json`.
 
+## v1.59.0 — No more floating Job Match panel
+- Removed the floating **Job Match · N listings detected** panel (with **Analyze this page** and **Load all jobs**) from the bottom right of job sites.
+- Still available: the **Analyze / Apply / Analyze & Apply** buttons on each detected job card, **⚡ Analyze** on LinkedIn job pages, and **Analyze** in the extension popup for any page.
+
 ## v1.58.0 — Analyze closed LinkedIn jobs
 - The **⚡ Analyze** button now appears on LinkedIn jobs that show **Not currently accepting applications** (or **No longer accepting applications**). Those jobs have no Apply button, which the button used to sit next to, so it was missing. It now sits on its own line under that notice, or under the job title.
 - If the page shows Analyze before LinkedIn finishes drawing its Apply/Save buttons, the button moves into that row once they appear.

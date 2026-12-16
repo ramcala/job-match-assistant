@@ -1,6 +1,6 @@
 // Generic "Analyze with Job Match" injector for non-LinkedIn job/opportunity sites.
-// Site-agnostic: detects likely job cards by heuristics and always offers a floating
-// "Analyze this page" fallback. LinkedIn is handled by search-posts.js, so skip it here.
+// Site-agnostic: detects likely job cards by heuristics and adds Analyze / Apply buttons to them.
+// To analyze a whole page, use the extension popup's Analyze. LinkedIn is handled by search-posts.js, so skip it here.
 (() => {
   if (location.hostname.includes('linkedin.com') && !/^\/jobs(\/|$)/.test(location.pathname)) return;
   if (globalThis.__jobMatchAnywhere?.refresh) { globalThis.__jobMatchAnywhere.refresh(); return; }
@@ -9,7 +9,7 @@
   const JOBWORDS = /\b(apply|job|role|position|opening|hiring|full[- ]?time|part[- ]?time|contract|internship|remote|hybrid|on[- ]?site|salary|stipend|experience|responsibilit|requirement|qualificat|engineer|developer|manager|designer|analyst|architect|scientist|lead|consultant)\b/i;
   const HEADING = 'h1,h2,h3,h4,[role="heading"],a[href]';
 
-  let scheduled, badge, label, floatBtn, appliedUrls = new Set(), appliedAt = 0;
+  let scheduled, badge, appliedUrls = new Set(), appliedAt = 0;
   const read = n => (n?.innerText || n?.textContent || '').replace(/\s+/g, ' ').trim();
   async function expandLinkedIn() {
     if (!location.hostname.includes('linkedin.com')) return;
@@ -84,41 +84,6 @@
     return a?.href || location.href;
   }
 
-  async function autoScroll(status) {
-    let last = -1, stable = 0;
-    for (let i = 0; i < 40 && stable < 3; i++) {
-      window.scrollTo(0, document.body.scrollHeight);
-      await new Promise(r => setTimeout(r, 700));
-      const h = document.body.scrollHeight;
-      if (h === last) stable++; else { stable = 0; last = h; }
-      if (status) { try { status.textContent = `Loading… ${findCards().length} jobs`; } catch (e) {} }
-    }
-    window.scrollTo(0, 0);
-  }
-  function makeFloating() {
-    if (floatBtn?.isConnected) return;
-    const { el, root } = host(); floatBtn = el;
-    el.style.cssText = 'position:fixed!important;bottom:16px!important;right:16px!important;z-index:2147483647!important;display:block!important;max-width:320px!important';
-    const box = document.createElement('div');
-    box.style.cssText = 'background:#fff;color:#15211b;border:2px solid #196b45;border-radius:12px;padding:10px;box-shadow:0 4px 20px #0003;font:13px/1.4 system-ui';
-    label = document.createElement('div'); label.style.cssText = 'margin:2px 4px 4px;font-weight:600';
-    const analyze = button('Analyze this page'); const status = document.createElement('div'); status.setAttribute('role', 'status'); status.style.cssText = 'font:12px system-ui;color:#9d3025;margin:2px 4px';
-    analyze.addEventListener('click', async e => {
-      if (!e.isTrusted) return; analyze.disabled = true; status.textContent = '';
-      try {
-        await expandLinkedIn();
-        await open(pageText(), location.href);
-        maybeFillForm();
-      } catch (err) { status.textContent = err.message; } finally { analyze.disabled = false; }
-    });
-    const loadAll = button('Load all jobs'); loadAll.style.background = '#334155';
-    loadAll.addEventListener('click', async e => {
-      if (!e.isTrusted) return; loadAll.disabled = true; status.textContent = 'Loading…';
-      try { await autoScroll(status); refresh(); status.textContent = ''; } catch (err) { status.textContent = err.message; } finally { loadAll.disabled = false; }
-    });
-    box.append(label, analyze, loadAll, status); root.append(box); document.documentElement.append(el);
-  }
-
   async function analyzeAndApply(desc, url, status, title) {
     if (desc.length < 30) throw new Error('Not enough text to analyze.');
     status.textContent = 'Analyzing…'; status.style.color = '#334155';
@@ -184,11 +149,8 @@
 
   async function refresh() {
     await refreshApplied();
-    makeFloating();
     const cards = findCards();
     for (const card of cards) { decorate(card); markApplied(card); }
-    const msg = `Job Match · ${cards.length} ${cards.length === 1 ? 'listing' : 'listings'} detected`;
-    if (label && label.textContent !== msg) label.textContent = msg;
   }
   function queue() { if (scheduled) return; scheduled = setTimeout(() => { scheduled = null; refresh(); }, 300); }
 
