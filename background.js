@@ -576,7 +576,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   if (message.type === 'EA_ANSWERS') {
-    if (!sender.tab || !/(linkedin\.com|wellfound\.com|instahyre\.com|topmate\.io|naukri\.com|indeed\.com|glassdoor\.|cutshort\.io|hirist\.|foundit\.in|workatastartup\.com|ycombinator\.com|remoteok\.com|remote\.co|greenhouse\.io|lever\.co|myworkdayjobs\.com|smartrecruiters\.com|ashbyhq\.com|workable\.com|icims\.com|breezy\.hr|jobvite\.com)/.test(sender.url || '')) return;
+    if (!sender.tab || !/(linkedin\.com|wellfound\.com|instahyre\.com|topmate\.io|naukri\.com|indeed\.com|glassdoor\.|cutshort\.io|hirist\.|foundit\.in|workatastartup\.com|ycombinator\.com|remoteok\.com|remote\.co|greenhouse\.io|lever\.co|myworkdayjobs\.com|smartrecruiters\.com|ashbyhq\.com|workable\.com|icims\.com|breezy\.hr|jobvite\.com|simplyhired\.com|simplyhired\.ca|welcometothejungle\.com|workopolis\.com|careerbuilder\.com|jobboom\.com|eluta\.ca|hiringcafe\.com|hiring\.cafe|careerjet\.com|careerjet\.ca|upwork\.com|weworkremotely\.com|remotive\.com|workingnomads\.com|justremote\.co|jobspresso\.co|himalayas\.app|skipthedrive\.com|pangian\.com|crossover\.com|toptal\.com|gun\.io|wearerosie\.com|talent\.hubstaff\.com|builtin\.com|landing\.jobs|themuse\.com|remote4me\.com|flexprofessionalsllc\.com)/.test(sender.url || '')) return;
     (async () => { const a = await chrome.storage.local.get(['eaPhone','eaEmail','eaExperienceYears','eaNotice','eaCurrentCTC','eaExpectedCTC','eaLocation','eaWorkAuth','eaAutoSubmit','eaLearned']); return { ok: true, answers: a }; })().then(sendResponse).catch(error => sendResponse({ ok: false, error: error.message }));
     return true;
   }
@@ -595,7 +595,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   if (message.type === 'EA_LEARN') {
-    if (!sender.tab || !/(linkedin\.com|wellfound\.com|instahyre\.com|topmate\.io|naukri\.com|indeed\.com|glassdoor\.|cutshort\.io|hirist\.|foundit\.in|workatastartup\.com|ycombinator\.com|remoteok\.com|remote\.co|greenhouse\.io|lever\.co|myworkdayjobs\.com|smartrecruiters\.com|ashbyhq\.com|workable\.com|icims\.com|breezy\.hr|jobvite\.com)/.test(sender.url || '')) return;
+    if (!sender.tab || !/(linkedin\.com|wellfound\.com|instahyre\.com|topmate\.io|naukri\.com|indeed\.com|glassdoor\.|cutshort\.io|hirist\.|foundit\.in|workatastartup\.com|ycombinator\.com|remoteok\.com|remote\.co|greenhouse\.io|lever\.co|myworkdayjobs\.com|smartrecruiters\.com|ashbyhq\.com|workable\.com|icims\.com|breezy\.hr|jobvite\.com|simplyhired\.com|simplyhired\.ca|welcometothejungle\.com|workopolis\.com|careerbuilder\.com|jobboom\.com|eluta\.ca|hiringcafe\.com|hiring\.cafe|careerjet\.com|careerjet\.ca|upwork\.com|weworkremotely\.com|remotive\.com|workingnomads\.com|justremote\.co|jobspresso\.co|himalayas\.app|skipthedrive\.com|pangian\.com|crossover\.com|toptal\.com|gun\.io|wearerosie\.com|talent\.hubstaff\.com|builtin\.com|landing\.jobs|themuse\.com|remote4me\.com|flexprofessionalsllc\.com)/.test(sender.url || '')) return;
     (async () => {
       const pairs = message.pairs && typeof message.pairs === 'object' ? message.pairs : {};
       const { eaLearned = {} } = await chrome.storage.local.get('eaLearned');
@@ -611,7 +611,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   if (message.type === 'ANALYZE_JOB') {
-    if (!sender.tab || !/(linkedin\.com|wellfound\.com|instahyre\.com|topmate\.io|naukri\.com|indeed\.com|glassdoor\.|cutshort\.io|hirist\.|foundit\.in|workatastartup\.com|ycombinator\.com|remoteok\.com|remote\.co|greenhouse\.io|lever\.co|myworkdayjobs\.com|smartrecruiters\.com|ashbyhq\.com|workable\.com|icims\.com|breezy\.hr|jobvite\.com)/.test(sender.url || '')) return;
+    if (!sender.tab || !/(linkedin\.com|wellfound\.com|instahyre\.com|topmate\.io|naukri\.com|indeed\.com|glassdoor\.|cutshort\.io|hirist\.|foundit\.in|workatastartup\.com|ycombinator\.com|remoteok\.com|remote\.co|greenhouse\.io|lever\.co|myworkdayjobs\.com|smartrecruiters\.com|ashbyhq\.com|workable\.com|icims\.com|breezy\.hr|jobvite\.com|simplyhired\.com|simplyhired\.ca|welcometothejungle\.com|workopolis\.com|careerbuilder\.com|jobboom\.com|eluta\.ca|hiringcafe\.com|hiring\.cafe|careerjet\.com|careerjet\.ca|upwork\.com|weworkremotely\.com|remotive\.com|workingnomads\.com|justremote\.co|jobspresso\.co|himalayas\.app|skipthedrive\.com|pangian\.com|crossover\.com|toptal\.com|gun\.io|wearerosie\.com|talent\.hubstaff\.com|builtin\.com|landing\.jobs|themuse\.com|remote4me\.com|flexprofessionalsllc\.com)/.test(sender.url || '')) return;
     (async () => {
       const job = message.job || {};
       if (!job.description || job.description.length < 30) throw new Error('Not enough job text to analyze.');

@@ -468,19 +468,46 @@ async function autoBackup(force){
 function _enc(v){ return encodeURIComponent((v||'').trim()); }
 function _slug(v){ return (v||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
 const JOB_BOARDS = [
-  { name:'LinkedIn Jobs', base:'https://www.linkedin.com/jobs/', search:(k,l)=>`https://www.linkedin.com/jobs/search/?keywords=${_enc(k)}&location=${_enc(l)}&f_TPR=r86400` },
-  { name:'Wellfound', base:'https://wellfound.com/jobs', search:(k,l)=>`https://wellfound.com/jobs` },
-  { name:'Instahyre', base:'https://www.instahyre.com/', search:(k,l)=>`https://www.instahyre.com/search-jobs/?q=${_enc(k)}` },
-  { name:'Naukri', base:'https://www.naukri.com/', search:(k,l)=>`https://www.naukri.com/${_slug(k)||'jobs'}-jobs${l&&l.trim()?('-in-'+_slug(l)):''}` },
-  { name:'Indeed', base:'https://in.indeed.com/', search:(k,l)=>`https://in.indeed.com/jobs?q=${_enc(k)}&l=${_enc(l)}` },
-  { name:'Glassdoor', base:'https://www.glassdoor.co.in/Job/index.htm', search:(k,l)=>`https://www.glassdoor.co.in/Job/jobs.htm?sc.keyword=${_enc(k)}&locKeyword=${_enc(l)}` },
-  { name:'Cutshort', base:'https://cutshort.io/jobs', search:(k,l)=>`https://cutshort.io/jobs` },
-  { name:'Hirist', base:'https://www.hirist.tech/', search:(k,l)=>`https://www.hirist.tech/` },
-  { name:'Foundit', base:'https://www.foundit.in/', search:(k,l)=>`https://www.foundit.in/srp/results?query=${_enc(k)}&locations=${_enc(l)}` },
-  { name:'Work at a Startup', base:'https://www.workatastartup.com/jobs', search:(k,l)=>`https://www.workatastartup.com/jobs` },
-  { name:'Topmate', base:'https://topmate.io/', search:(k,l)=>`https://topmate.io/` },
-  { name:'RemoteOK', base:'https://remoteok.com/', search:(k,l)=>`https://remoteok.com/remote-${_slug(k)||'dev'}-jobs` },
-  { name:'Remote.co', base:'https://remote.co/remote-jobs/', search:(k,l)=>`https://remote.co/remote-jobs/search/?search_keywords=${_enc(k)}` }
+  { group:'Popular', name:'LinkedIn Jobs', base:'https://www.linkedin.com/jobs/', search:(k,l)=>`https://www.linkedin.com/jobs/search/?keywords=${_enc(k)}&location=${_enc(l)}&f_TPR=r86400` },
+  { group:'Popular', name:'Wellfound', base:'https://wellfound.com/jobs', search:(k,l)=>`https://wellfound.com/jobs` },
+  { group:'Popular', name:'Instahyre', base:'https://www.instahyre.com/', search:(k,l)=>`https://www.instahyre.com/search-jobs/?q=${_enc(k)}` },
+  { group:'Popular', name:'Naukri', base:'https://www.naukri.com/', search:(k,l)=>`https://www.naukri.com/${_slug(k)||'jobs'}-jobs${l&&l.trim()?('-in-'+_slug(l)):''}` },
+  { group:'Popular', name:'Indeed', base:'https://in.indeed.com/', search:(k,l)=>`https://in.indeed.com/jobs?q=${_enc(k)}&l=${_enc(l)}` },
+  { group:'Popular', name:'Glassdoor', base:'https://www.glassdoor.co.in/Job/index.htm', search:(k,l)=>`https://www.glassdoor.co.in/Job/jobs.htm?sc.keyword=${_enc(k)}&locKeyword=${_enc(l)}` },
+  { group:'Popular', name:'Cutshort', base:'https://cutshort.io/jobs', search:(k,l)=>`https://cutshort.io/jobs` },
+  { group:'Popular', name:'Hirist', base:'https://www.hirist.tech/', search:(k,l)=>`https://www.hirist.tech/` },
+  { group:'Popular', name:'Foundit', base:'https://www.foundit.in/', search:(k,l)=>`https://www.foundit.in/srp/results?query=${_enc(k)}&locations=${_enc(l)}` },
+  { group:'Popular', name:'Work at a Startup', base:'https://www.workatastartup.com/jobs', search:(k,l)=>`https://www.workatastartup.com/jobs` },
+  { group:'Popular', name:'Topmate', base:'https://topmate.io/', search:(k,l)=>`https://topmate.io/` },
+  { group:'More boards (global & Canada)', name:'SimplyHired', base:'https://www.simplyhired.com/', search:(k,l)=>`https://www.simplyhired.com/search?q=${_enc(k)}&l=${_enc(l)}` },
+  { group:'More boards (global & Canada)', name:'Welcome to the Jungle', base:'https://www.welcometothejungle.com/en/jobs', search:(k,l)=>`https://www.welcometothejungle.com/en/jobs?query=${_enc(k)}` },
+  { group:'More boards (global & Canada)', name:'Workopolis', base:'https://www.workopolis.com/', search:(k,l)=>`https://www.workopolis.com/jobsearch/find-jobs?ak=${_enc(k)}&l=${_enc(l)}` },
+  { group:'More boards (global & Canada)', name:'CareerBuilder', base:'https://www.careerbuilder.com/', search:(k,l)=>`https://www.careerbuilder.com/jobs?keywords=${_enc(k)}&location=${_enc(l)}` },
+  { group:'More boards (global & Canada)', name:'Jobboom', base:'https://www.jobboom.com/', search:(k,l)=>`https://www.jobboom.com/` },
+  { group:'More boards (global & Canada)', name:'Eluta.ca', base:'https://www.eluta.ca/', search:(k,l)=>`https://www.eluta.ca/search?q=${_enc(k)}&l=${_enc(l)}` },
+  { group:'More boards (global & Canada)', name:'HiringCafe', base:'https://hiringcafe.com/', search:(k,l)=>`https://hiringcafe.com/` },
+  { group:'More boards (global & Canada)', name:'Careerjet', base:'https://www.careerjet.com/', search:(k,l)=>`https://www.careerjet.com/search/jobs?s=${_enc(k)}&l=${_enc(l)}` },
+  { group:'More boards (global & Canada)', name:'Built In', base:'https://builtin.com/jobs', search:(k,l)=>`https://builtin.com/jobs?search=${_enc(k)}` },
+  { group:'More boards (global & Canada)', name:'The Muse', base:'https://www.themuse.com/search', search:(k,l)=>`https://www.themuse.com/search` },
+  { group:'More boards (global & Canada)', name:'Landing.Jobs', base:'https://landing.jobs/jobs', search:(k,l)=>`https://landing.jobs/jobs?q=${_enc(k)}` },
+  { group:'Remote (USD)', name:'We Work Remotely', base:'https://weworkremotely.com/', search:(k,l)=>`https://weworkremotely.com/remote-jobs/search?term=${_enc(k)}` },
+  { group:'Remote (USD)', name:'Remotive', base:'https://remotive.com/remote-jobs', search:(k,l)=>`https://remotive.com/remote-jobs?query=${_enc(k)}` },
+  { group:'Remote (USD)', name:'Working Nomads', base:'https://www.workingnomads.com/jobs', search:(k,l)=>`https://www.workingnomads.com/jobs` },
+  { group:'Remote (USD)', name:'JustRemote', base:'https://justremote.co/', search:(k,l)=>`https://justremote.co/` },
+  { group:'Remote (USD)', name:'Jobspresso', base:'https://jobspresso.co/', search:(k,l)=>`https://jobspresso.co/` },
+  { group:'Remote (USD)', name:'Himalayas', base:'https://himalayas.app/jobs', search:(k,l)=>`https://himalayas.app/jobs?q=${_enc(k)}` },
+  { group:'Remote (USD)', name:'SkipTheDrive', base:'https://www.skipthedrive.com/', search:(k,l)=>`https://www.skipthedrive.com/?s=${_enc(k)}` },
+  { group:'Remote (USD)', name:'Pangian', base:'https://pangian.com/', search:(k,l)=>`https://pangian.com/` },
+  { group:'Remote (USD)', name:'Crossover', base:'https://www.crossover.com/jobs', search:(k,l)=>`https://www.crossover.com/jobs` },
+  { group:'Remote (USD)', name:'Remote4Me', base:'https://remote4me.com/', search:(k,l)=>`https://remote4me.com/` },
+  { group:'Remote (USD)', name:'FlexProfessionals', base:'https://www.flexprofessionalsllc.com/', search:(k,l)=>`https://www.flexprofessionalsllc.com/` },
+  { group:'Remote (USD)', name:'RemoteOK', base:'https://remoteok.com/', search:(k,l)=>`https://remoteok.com/remote-${_slug(k)||'dev'}-jobs` },
+  { group:'Remote (USD)', name:'Remote.co', base:'https://remote.co/remote-jobs/', search:(k,l)=>`https://remote.co/remote-jobs/search/?search_keywords=${_enc(k)}` },
+  { group:'Freelance', name:'Upwork', base:'https://www.upwork.com/nx/search/jobs/', search:(k,l)=>`https://www.upwork.com/nx/search/jobs/?q=${_enc(k)}` },
+  { group:'Freelance', name:'Toptal', base:'https://www.toptal.com/talent/apply', search:(k,l)=>`https://www.toptal.com/talent/apply` },
+  { group:'Freelance', name:'Gun.io', base:'https://gun.io/', search:(k,l)=>`https://gun.io/` },
+  { group:'Freelance', name:'We Are Rosie', base:'https://www.wearerosie.com/', search:(k,l)=>`https://www.wearerosie.com/` },
+  { group:'Freelance', name:'Hubstaff Talent', base:'https://talent.hubstaff.com/search/jobs', search:(k,l)=>`https://talent.hubstaff.com/search/jobs` }
 ];
 let boardUrls = JOB_BOARDS.map(b=>b.base);
 function boardQuery(){
@@ -501,7 +528,12 @@ async function renderBoards(){
     if($('boardLoc') && !$('boardLoc').value) $('boardLoc').value = st.jobLocation || '';
   } catch(e){}
   computeBoardUrls();
-  el.innerHTML = JOB_BOARDS.map((b,i) => `<button type="button" class="board-btn" data-idx="${i}">${escHtml(b.name)}</button>`).join('');
+  const groups = [];
+  JOB_BOARDS.forEach((b,i) => { let g = groups.find(x=>x.name===b.group); if(!g){ g={name:b.group,items:[]}; groups.push(g); } g.items.push(i); });
+  el.innerHTML = groups.map(g =>
+    `<div class="tool-group board-group-head">${escHtml(g.name)} <button type="button" class="board-group-open" data-group="${escHtml(g.name)}">Open all ${g.items.length}</button></div><div class="board-grid">` +
+    g.items.map(i => `<button type="button" class="board-btn" data-idx="${i}">${escHtml(JOB_BOARDS[i].name)}</button>`).join('') +
+    `</div>`).join('');
 }
 function _onBoardInput(){
   computeBoardUrls();
@@ -512,16 +544,22 @@ if($('boardKw')) $('boardKw').addEventListener('input', _onBoardInput);
 if($('boardLoc')) $('boardLoc').addEventListener('input', _onBoardInput);
 if($('boardKw')) $('boardKw').addEventListener('keydown', e => { if(e.key==='Enter'){ computeBoardUrls(); const url=boardUrls[0]; if(url) chrome.tabs.create({ url }); } });
 if($('boardOpenAll')) $('boardOpenAll').addEventListener('click', () => {
-  computeBoardUrls();
-  boardUrls.forEach((url,i) => { if(url) setTimeout(() => chrome.tabs.create({ url, active: i===0 }), i*120); });
+  openBoardGroup(JOB_BOARDS[0].group);
 });
+function openBoardGroup(group){
+  computeBoardUrls();
+  const urls = JOB_BOARDS.map((b,i) => b.group===group ? boardUrls[i] : '').filter(Boolean);
+  urls.forEach((url,i) => setTimeout(() => chrome.tabs.create({ url, active: i===0 }), i*120));
+}
 if($('jobBoards')) $('jobBoards').addEventListener('click', e => {
+  const g = e.target.closest && e.target.closest('.board-group-open');
+  if(g){ openBoardGroup(g.dataset.group); return; }
   const b = e.target.closest && e.target.closest('.board-btn');
   if(b){ computeBoardUrls(); const url = boardUrls[+b.dataset.idx] || (JOB_BOARDS[+b.dataset.idx]||{}).base; if(url) chrome.tabs.create({ url }); }
 });
 renderBoards();
 
-const OWN_BOARDS = /linkedin|naukri|indeed|glassdoor|wellfound|instahyre|cutshort|hirist|foundit|topmate|ycombinator|workatastartup/i;
+const OWN_BOARDS = /linkedin|naukri|indeed|glassdoor|wellfound|instahyre|cutshort|hirist|foundit|topmate|ycombinator|workatastartup|remoteok|remote\.co|simplyhired|welcometothejungle|workopolis|careerbuilder|jobboom|eluta|hiringcafe|hiring\.cafe|careerjet|builtin\.com|themuse|landing\.jobs|weworkremotely|remotive|workingnomads|justremote|jobspresso|himalayas|skipthedrive|pangian|crossover\.com|remote4me|flexprofessionals|upwork|toptal|gun\.io|wearerosie|hubstaff/i;
 async function findEmailForJob(){
   if(!currentJob) throw new Error('Analyze a job first.');
   const company = (currentJob.company || ($('postCompany') ? $('postCompany').value : '') || '').trim();
@@ -600,8 +638,6 @@ const JOB_TOOLS = [
   { group:'Outreach & networking', name:'Expandi', url:'https://expandi.io' },
   { group:'Outreach & networking', name:'MyJobHunter.AI', url:'https://myjobhunter.ai' },
   { group:'Interview', name:'Big Interview', url:'https://biginterview.com' },
-  { group:'Remote boards', name:'Remote.co', url:'https://remote.co' },
-  { group:'Remote boards', name:'RemoteOK', url:'https://remoteok.com' },
   { group:'Learning', name:'edX', url:'https://www.edx.org' },
   { group:'Learning', name:'Class Central', url:'https://www.classcentral.com' }
 ];

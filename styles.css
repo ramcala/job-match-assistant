@@ -73,3 +73,6 @@ textarea { width:100%; height:260px; resize:vertical; border:1px solid var(--lin
 #postAnalyze.busy { opacity:.8; cursor:progress; animation:jmPulse 1.2s ease-in-out infinite; }
 @keyframes jmPulse { 50% { opacity:.5; } }
 #postStatus { white-space:pre-wrap; }
+.board-group-head{display:flex;justify-content:space-between;align-items:center}
+.board-group-open{background:none;border:0;color:#196b45;font:600 11px system-ui;cursor:pointer;text-transform:none;padding:0}
+.board-group-open:hover{text-decoration:underline}

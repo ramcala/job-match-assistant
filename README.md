@@ -28,8 +28,10 @@ your Gmail job‑alert inbox, and keeps a local applied‑jobs tracker.
 - **LinkedIn Easy Apply** — optional autofill that stops rather than guess, with a "remember my
   answers" learner for new screening questions.
 - **From your inbox** — pulls jobs out of LinkedIn/Indeed/Naukri/etc. job‑alert emails in Gmail.
-- **Job boards** — one search bar opens LinkedIn, Wellfound, Instahyre, Naukri, Indeed, Glassdoor,
-  Cutshort, Hirist, Foundit, Work at a Startup, RemoteOK, Remote.co pre‑filled (or all at once).
+- **Job boards** — one search bar opens 40 boards pre‑filled, grouped as Popular (LinkedIn, Naukri,
+  Indeed, Glassdoor, …), More boards (SimplyHired, Workopolis, Eluta, Careerjet, …), Remote (USD)
+  (We Work Remotely, Remotive, Himalayas, …) and Freelance (Upwork, Toptal, …). See
+  [docs/JOB_BOARDS.md](docs/JOB_BOARDS.md).
 - **Applied tracker** — every application logged locally, with CSV export and backup/restore.
 - **Portable folder** — link a cloud‑synced folder (Drive/Dropbox/OneDrive) once and all your data
   travels between laptops. See [docs/FOLDER_SYNC.md](docs/FOLDER_SYNC.md).

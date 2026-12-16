@@ -2,6 +2,17 @@
 
 All notable changes are listed newest first. Versions match `manifest.json`.
 
+## v1.58.0 — Analyze closed LinkedIn jobs
+- The **⚡ Analyze** button now appears on LinkedIn jobs that show **Not currently accepting applications** (or **No longer accepting applications**). Those jobs have no Apply button, which the button used to sit next to, so it was missing. It now sits on its own line under that notice, or under the job title.
+- If the page shows Analyze before LinkedIn finishes drawing its Apply/Save buttons, the button moves into that row once they appear.
+
+## v1.57.0 — 28 more job boards
+- **Job boards** now has 40 boards in four groups: **Popular** (the existing ones), **More boards (global & Canada)**: SimplyHired, Welcome to the Jungle, Workopolis, CareerBuilder, Jobboom, Eluta.ca, HiringCafe, Careerjet, Built In, The Muse, Landing.Jobs; **Remote (USD)**: We Work Remotely, Remotive, Working Nomads, JustRemote, Jobspresso, Himalayas, SkipTheDrive, Pangian, Crossover, Remote4Me, FlexProfessionals, RemoteOK, Remote.co; **Freelance**: Upwork, Toptal, Gun.io, We Are Rosie, Hubstaff Talent.
+- Boards with a search URL open pre-filled with your keywords (and location where the site supports it); the rest open on their jobs page.
+- Each group has its own **Open all** link. The top button is now **Open popular** and opens only the Popular group, so it no longer opens 40 tabs at once.
+- **Analyze this page**, form autofill and email finder now work on all the new sites. Chrome will ask you to approve access to the new sites when the extension updates.
+- RemoteOK and Remote.co moved from **Job tools** into the Remote (USD) board group.
+
 ## v1.56.0 — Gmail stays connected after a restart
 - Gmail no longer disconnects every time you close and reopen Chrome (or after Google’s ~1-hour token expiry). The extension now remembers which account you connected (address and granted permissions only, never the token) and renews access silently in the background, so the badge shows your avatar and **Send email** works without clicking **Connect Gmail** again.
 - Silent renewal needs you to still be signed in to Google in Chrome; Google gives no refresh token without a client secret. If you signed out of Google, Chrome clears cookies when it closes, or access was revoked in your Google account, the popup says which and asks you to click **Connect Gmail** once. **Disconnect locally** stops the renewal.

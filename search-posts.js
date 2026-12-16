@@ -152,7 +152,9 @@
   }
   let topAnalyze = null;
   function injectJobTop() {
-    if (document.querySelector('[data-job-match-top]')) return;
+    // A fallback placement (no Apply/Save button yet) is re-checked so it can move into the button row.
+    const existing = document.querySelector('[data-job-match-top]');
+    if (existing && !existing.hasAttribute('data-jm-fallback')) return;
     const scopes = document.querySelectorAll('.jobs-unified-top-card, .job-details-jobs-unified-top-card__container--two-pane, .jobs-details__main-content, main');
     let apply = null, save = null, scope = null;
     for (const c of scopes) {
@@ -162,8 +164,19 @@
       if (apply || save) { scope = c; break; }
     }
     const refBtn = save || apply;
-    if (!refBtn) return;
-    const h = refBtn.offsetHeight || 40;
+    if (existing) { if (!refBtn) return; existing.remove(); }
+    // A closed job ("No longer / Not currently accepting applications") has no Apply button, and
+    // newer layouts tuck Save into the "…" menu, so there is no button row to join. Put Analyze on
+    // its own line under that notice, or under the job title.
+    let after = null;
+    if (!refBtn) {
+      const region = document.querySelector('.jobs-search__job-details, .jobs-details, .job-view-layout, main') || document.body;
+      after = [...region.querySelectorAll('span, div, p, li')].find(n => !own(n) && n.offsetParent && n.children.length <= 3
+          && /(no longer|not currently) accepting applications/i.test(read(n)) && read(n).length < 120)
+        || [...region.querySelectorAll('h1, h2')].find(n => !own(n) && n.offsetParent && read(n).length > 3);
+      if (!after) return;
+    }
+    const h = refBtn ? (refBtn.offsetHeight || 40) : 36;
     const { el, root } = host(); el.setAttribute('data-job-match-top', '');
     el.style.setProperty('display', 'inline-flex', 'important'); el.style.setProperty('align-items', 'center', 'important');
     el.style.setProperty('vertical-align', 'middle', 'important'); el.style.setProperty('flex', '0 0 auto', 'important'); el.style.setProperty('margin', '0 0 0 8px', 'important');
@@ -176,6 +189,12 @@
     });
     analyze.setAttribute('data-top-analyze', ''); topAnalyze = analyze;
     root.append(analyze, status);
+    if (after) {
+      el.style.setProperty('display', 'flex', 'important'); el.style.setProperty('margin', '10px 0', 'important');
+      el.setAttribute('data-jm-fallback', '');
+      try { after.insertAdjacentElement('afterend', el); } catch { (after.parentElement || document.body).appendChild(el); }
+      return;
+    }
     // Each LinkedIn action button is wrapped in its own div; find the real flex ROW that holds
     // the buttons, then insert our element as a direct child right after Save's wrapper so it sits
     // inline in the row instead of stacking inside a wrapper.
