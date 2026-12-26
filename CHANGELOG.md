@@ -2,6 +2,10 @@
 
 All notable changes are listed newest first. Versions match `manifest.json`.
 
+## v1.60.0 — Gemini replies come back on their own
+- Fixed **The page returned no readable reply text** when analyzing with Gemini (or ChatGPT) in a browser tab. The reply showed up in the tab, but the extension lost it when the chat page reloaded itself after sending. The extension now reconnects to the page and reads the reply. The same fix applies to the ATS score and résumé cleanup.
+- **Use pasted reply** is more forgiving. It now accepts real line breaks inside the cover letter, curly quotes, extra text with braces around the JSON, a score written as `"72"` or `"72%"`, skills given as a comma list, and a missing cover letter. A paste that was cut off before its closing `}` now says so plainly.
+
 ## v1.59.0 — No more floating Job Match panel
 - Removed the floating **Job Match · N listings detected** panel (with **Analyze this page** and **Load all jobs**) from the bottom right of job sites.
 - Still available: the **Analyze / Apply / Analyze & Apply** buttons on each detected job card, **⚡ Analyze** on LinkedIn job pages, and **Analyze** in the extension popup for any page.
